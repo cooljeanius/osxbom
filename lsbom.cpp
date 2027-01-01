@@ -227,7 +227,7 @@ int main(int argc, char *argv[]) {
   bool suppressDevSize = false;
   bool pathsOnly = false;
   int listType = 0;
-  char params[16] = "";
+  string params;
 
   ios_base::Init *__ioinit = new ios_base::Init;
 
@@ -257,7 +257,12 @@ int main(int argc, char *argv[]) {
       case 'l': listType |= LIST_LINKS; break;
       case 'b': listType |= LIST_BDEVS; break;
       case 'c': listType |= LIST_CDEVS; break;
-      case 'm': strcat(params, "T"); break;
+      case 'm':
+        if (params.size() >= 15) {
+          usage_error("Too many parameters");
+        }
+        params += 'T';
+        break;
       case 'x': suppressDirSimModes = true; break;
       case 'v': version(); exit(0); break;
       case 'a': usage_error("--arch not supported");
@@ -267,7 +272,7 @@ int main(int argc, char *argv[]) {
         } else if (15 < strlen(optarg)) {
           usage_error("Too many parameters");
         }
-        strcpy(params, optarg);
+        params = optarg;
         break;
       case 'D':
         if (optarg) {
@@ -299,8 +304,8 @@ int main(int argc, char *argv[]) {
   if (listType == 0) {
     listType = LIST_ALL;
   }
-  if (!params[0]) {
-    strcpy(params, "fm/scl0");
+  if (params.empty()) {
+    params = "fm/scl0";
     suppressDevSize = true;
   }
 
@@ -431,7 +436,7 @@ int main(int argc, char *argv[]) {
             } else {
               // Print requested parameters:
               bool printed = true;
-              for (unsigned jj = 0; params[jj]; jj++) {
+              for (size_t jj = 0; jj < params.size(); jj++) {
                 if (jj && printed) {
                   cout << '\t';
                 }

@@ -50,14 +50,15 @@ EXTRA_DIST += osxbom.xcodeproj/project.pbxproj osxbom.1 lsbom.8
 check-local: ./$(NAME) ${srcdir}/test.bom
 	./$(NAME) >/dev/null
 	./$(NAME) ${srcdir}/test.bom | tee out.txt
+	-cmp out.txt expected_results_for_test_bom.txt
 	./$(NAME) -s -mmmmmmmmmmmmmmm ${srcdir}/test.bom >/dev/null
 	./$(NAME) -s -p ffffffffffffff -m ${srcdir}/test.bom >/dev/null
 	./$(NAME) -s -m -p fffffffffffffff ${srcdir}/test.bom >/dev/null
 	test "`./$(NAME) -m -p f ${srcdir}/test.bom`" = "`./$(NAME) -p f ${srcdir}/test.bom`"
 	@output=`./$(NAME) -s -mmmmmmmmmmmmmmmm ${srcdir}/test.bom`; \
-	  status=$$?; test $$status -ne 0 && echo "$$output" | grep -q "Too many parameters"
+	  status=$$?; test $${status} -ne 0 && echo "$${output}" | grep -q "Too many parameters"
 	@output=`./$(NAME) -s -p fffffffffffffff -m ${srcdir}/test.bom`; \
-	  status=$$?; test $$status -ne 0 && echo "$$output" | grep -q "Too many parameters"
+	  status=$$?; test $${status} -ne 0 && echo "$${output}" | grep -q "Too many parameters"
 	if test -x "$(YAMLLINT)"; then $(YAMLLINT) .; fi
 .PHONY: check-local
 

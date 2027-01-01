@@ -29,18 +29,13 @@ AC_PATH_PROGS([YAMLLINT],[yamllint gyamllint])dnl
 AC_SUBST([YAMLLINT])dnl
 
 # Checks for header files.
-AC_DEFUN([AC_REQUIRE_HEADER_STDC],[
-  m4_ifdef([AC_HEADER_STDC],[
-    AC_REQUIRE([AC_HEADER_STDC])dnl
-  ],[
-    AC_REQUIRE([AC_CHECK_INCLUDES_DEFAULT])dnl
-    AC_REQUIRE([AC_PROG_EGREP])dnl
-  ])dnl
-])dnl
-AC_REQUIRE_HEADER_STDC
 AC_HEADER_STDBOOL dnl# also "_CHECK"s it
 AC_CHECK_HEADERS([arpa/inet.h ctype.h getopt.h mach-o/arch.h])dnl
 
+if test "x${ac_cv_header_stddef_h}" = "x"; then
+  test -z "${ac_cv_header_stddef_h}" || unset ac_cv_header_stddef_h
+  AC_CHECK_HEADERS([stddef.h])
+fi
 if test "x${ac_cv_header_stdint_h}" = "x"; then
   test -z "${ac_cv_header_stdint_h}" || unset ac_cv_header_stdint_h
   AC_CHECK_HEADERS([stdint.h])
@@ -59,6 +54,7 @@ AC_C_BIGENDIAN
 AC_C_CONST
 AC_C_FLEXIBLE_ARRAY_MEMBER
 AC_C_PROTOTYPES
+AC_TYPE_SIZE_T
 AC_TYPE_UINT8_T
 AC_TYPE_UINT16_T
 AC_TYPE_UINT32_T

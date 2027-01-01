@@ -197,6 +197,13 @@ void ATTR_NORETURN error(const char *msg) {
   exit(1);
 }
 
+static void printFieldSeparator(bool *printed) {
+  if (*printed) {
+    cout << '\t';
+  }
+  *printed = true;
+}
+
 // The Xcode project should have 'USE_AGV' defined in its preprocessor
 // macros entry:
 #if defined(__APPLE__) && defined(USE_AGV)
@@ -435,21 +442,17 @@ int main(int argc, char *argv[]) {
               cout << filename << '\n';
             } else {
               // Print requested parameters:
-              bool printed = true;
+              bool printed = false;
               for (size_t jj = 0; jj < params.size(); jj++) {
-                if (jj && printed) {
-                  cout << '\t';
-                }
-                printed = true;
-
                 switch (params[jj]) {
-                case 'f': cout << filename; continue;
-                case 'F': cout << '"' << filename << '"'; continue;
-                case 'g': cout << dec << ntohl(info2->group); continue;
+                case 'f': printFieldSeparator(&printed); cout << filename; continue;
+                case 'F': printFieldSeparator(&printed); cout << '"' << filename << '"'; continue;
+                case 'g': printFieldSeparator(&printed); cout << dec << ntohl(info2->group); continue;
                 case 'G': error("Group name not yet supported");
-                case 'u': cout << dec << ntohl(info2->user); continue;
+                case 'u': printFieldSeparator(&printed); cout << dec << ntohl(info2->user); continue;
                 case 'U': error("User name not yet supported");
                 case '/':
+                  printFieldSeparator(&printed);
                   cout << dec << ntohl(info2->user) << '/'
                        << ntohl(info2->group);
                   continue;
@@ -459,7 +462,7 @@ int main(int argc, char *argv[]) {
                   if (!suppressDirSimModes ||
                       ((info2->type != TYPE_DIR) && (info2->type != TYPE_LINK))) {
                     switch (params[jj]) {
-                      case 'm': cout << oct << ntohs(info2->mode); continue;
+                      case 'm': printFieldSeparator(&printed); cout << oct << ntohs(info2->mode); continue;
                       case 'M': error("Symbolic mode not yet supported");
                       default:;
                     }
@@ -467,9 +470,9 @@ int main(int argc, char *argv[]) {
 
                   if ((info2->type == TYPE_FILE) || (info2->type == TYPE_LINK)) {
                     switch (params[jj]) {
-                      case 't': cout << dec << ntohl(info2->modtime); continue;
+                      case 't': printFieldSeparator(&printed); cout << dec << ntohl(info2->modtime); continue;
                       case 'T': error("Formated mod time not yet supported");
-                      case 'c': cout << dec << ntohl(info2->checksum); continue;
+                      case 'c': printFieldSeparator(&printed); cout << dec << ntohl(info2->checksum); continue;
                       default:;
                     }
                   }
@@ -477,7 +480,7 @@ int main(int argc, char *argv[]) {
                   if ((info2->type != TYPE_DIR) &&
                       (!suppressDevSize || (info2->type != TYPE_DEV))) {
                     switch (params[jj]) {
-                      case 's': cout << dec << ntohl(info2->size); continue;
+                      case 's': printFieldSeparator(&printed); cout << dec << ntohl(info2->size); continue;
                       case 'S': error("Formated size not yet supported");
                       default:;
                     }
@@ -494,8 +497,8 @@ int main(int argc, char *argv[]) {
                     string linkName = boundedCString(info2->linkName, linkAvailable);
 
                     switch (params[jj]) {
-                      case 'l': cout << linkName; continue;
-                      case 'L': cout << '"' << linkName << '"'; continue;
+                      case 'l': printFieldSeparator(&printed); cout << linkName; continue;
+                      case 'L': printFieldSeparator(&printed); cout << '"' << linkName << '"'; continue;
                       default:;
                     }
                   }
@@ -504,15 +507,13 @@ int main(int argc, char *argv[]) {
                     uint32_t devType = ntohl(info2->devType);
 
                     switch (params[jj]) {
-                      case '0': cout << dec << devType; continue;
-                      case '1': cout << dec << (devType >> 24); continue;
-                      case '2': cout << dec << (devType & 0xff); continue;
+                      case '0': printFieldSeparator(&printed); cout << dec << devType; continue;
+                      case '1': printFieldSeparator(&printed); cout << dec << (devType >> 24); continue;
+                      case '2': printFieldSeparator(&printed); cout << dec << (devType & 0xff); continue;
                       default:;
                     }
                   }
                 }
-
-                printed = false;
               } // end for-loop on 'jj'
             }
             cout << '\n';

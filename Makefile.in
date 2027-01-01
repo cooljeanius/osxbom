@@ -1182,8 +1182,12 @@ distclean-local: clean-local
 
 check-local: ./$(NAME) ${srcdir}/test.bom
 	./$(NAME) >/dev/null
-	./$(NAME) ${srcdir}/test.bom | tee out.txt
-	-cmp out.txt expected_results_for_test_bom.txt
+	./$(NAME) ${srcdir}/test.bom > out.txt
+	cat out.txt
+	cmp out.txt ${srcdir}/expected_results_for_test_bom.txt
+	test "`./$(NAME) -f -p lfl ${srcdir}/test.bom`" = "`./$(NAME) -f -p f ${srcdir}/test.bom`"
+	test "`./$(NAME) -f -p flm ${srcdir}/test.bom`" = "`./$(NAME) -f -p fm ${srcdir}/test.bom`"
+	test "`./$(NAME) -l -p lfL ${srcdir}/test.bom`" = "`printf 'exec\t./link\t\"exec\"'`"
 	./$(NAME) -s -mmmmmmmmmmmmmmm ${srcdir}/test.bom >/dev/null
 	./$(NAME) -s -p ffffffffffffff -m ${srcdir}/test.bom >/dev/null
 	./$(NAME) -s -m -p fffffffffffffff ${srcdir}/test.bom >/dev/null

@@ -54,6 +54,7 @@
 #include <iomanip>
 #include <fstream>
 #include <map>
+#include <stddef.h>
 
 // NOTE: Windows is missing several of these headers:
 #include <string.h>
@@ -100,6 +101,18 @@ enum list_type_e {
 static int debug = 0;
 static char *data;
 static BOMIndexHeader *indexHeader;
+
+static string boundedCString(const char *text, size_t available) {
+  if ((text == NULL) || (available == 0)) {
+    return "";
+  }
+
+  size_t length = 0;
+  while ((length < available) && (text[length] != '\0')) {
+    length++;
+  }
+  return string(text, length);
+}
 
 char *lookup(int i, uint32_t *length = (uint32_t *)NULL) {
   BOMIndex *index = (indexHeader->index + (int)ntohl((uint32_t)i));
@@ -356,16 +369,19 @@ int main(int argc, char *argv[]) {
             BOMFile *file;
             BOMPathInfo1 *info1;
             BOMPathInfo2 *info2;
+            uint32_t fileLength;
             uint32_t length2;
 
             index0 = paths->indices[j].index0;
             index1 = paths->indices[j].index1;
-            file = (BOMFile *)lookup((int)index1);
+            file = (BOMFile *)lookup((int)index1, &fileLength);
             info1 = (BOMPathInfo1 *)lookup((int)index0);
             info2 = (BOMPathInfo2 *)lookup((int)info1->index, &length2);
 
             // Compute full name:
-            string filename = file->name;
+            size_t fileNameAvailable =
+              (fileLength >= sizeof(BOMFile)) ? (fileLength - sizeof(BOMFile)) : 0;
+            string filename = boundedCString(file->name, fileNameAvailable);
             filenames[info1->id] = filename;
             if (file->parent) {
               parents[info1->id] = file->parent;
@@ -463,9 +479,18 @@ int main(int argc, char *argv[]) {
                   }
 
                   if (info2->type == TYPE_LINK) {
+                    size_t linkOffset = offsetof(BOMPathInfo2, linkName);
+                    size_t linkAvailable =
+                      (length2 >= linkOffset) ? (length2 - linkOffset) : 0;
+                    uint32_t declaredLinkLength = ntohl(info2->linkNameLength);
+                    if (declaredLinkLength < linkAvailable) {
+                      linkAvailable = declaredLinkLength;
+                    }
+                    string linkName = boundedCString(info2->linkName, linkAvailable);
+
                     switch (params[jj]) {
-                      case 'l': cout << info2->linkName; continue;
-                      case 'L': cout << '"' << info2->linkName << '"'; continue;
+                      case 'l': cout << linkName; continue;
+                      case 'L': cout << '"' << linkName << '"'; continue;
                       default:;
                     }
                   }

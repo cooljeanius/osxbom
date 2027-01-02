@@ -1209,27 +1209,27 @@ check-local: ./$(NAME) ${srcdir}/test.bom
 	if test -x "$(YAMLLINT)"; then $(YAMLLINT) .; fi
 .PHONY: check-local
 
-en.lproj/lsbom.strings:
+en.lproj/lsbom.strings: @MAINT@ /usr/bin/lsbom
 	if test -x /usr/bin/lsbom; then strings /usr/bin/lsbom | tee $@; fi
 
 configure.scan:
 	autoscan || touch configure.scan
 
-lsbom.8:
+lsbom.8: @MAINT@ /usr/share/man/man8/lsbom.8
 	if test -e /usr/share/man/man8/lsbom.8; then \
 	  cp -v /usr/share/man/man8/lsbom.8 .; \
 	else \
 	  touch $@; \
 	fi
 
-lsbom_disasm.s:
+lsbom_disasm.s: @MAINT@ /usr/bin/lsbom
 	if test -x /usr/bin/lsbom; then\
 	  otool -tv /usr/bin/lsbom | tee $@; \
 	else \
 	  touch $@; \
 	fi
 
-lsbom_disasm_annot.s:
+lsbom_disasm_annot.s: @MAINT@ /usr/bin/lsbom
 	if test -x /usr/bin/lsbom; then\
 	  otool -tvV /usr/bin/lsbom | tee $@; \
 	else \

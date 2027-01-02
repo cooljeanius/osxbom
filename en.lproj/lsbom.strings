@@ -1,3 +1,12 @@
+hbcdflmsxXp:
+Unrecognized architecture %s
+**** Can't open %s.
+can't get enumerator for %s.
+BOM:
+ProjectTagTable
+PackageTagTable
+arch
+help
 Usage: %s [-h] [-s] [-f] [-d] [-l] [-b] [-c] [-m] [-x]
     [--arch archVal] [-p parameters] bom ...
     -h              print full usage
@@ -29,12 +38,20 @@ user id/group id
 user name/group name
 EACH OPTION CAN ONLY BE USED ONCE.
 Unknown print option '%c'
-Unrecognized architecture %s
-hbcdflmsxp:
-**** Can't open %s.
-can't get enumerator for %s.
-arch
-help
+  Opaque data 
+[Unknown] 
+[Unknown (< %u)] 
+[Unknown (Bad Block)] 
+[Metabom (Corrupt: %u Project Tags / %u Package Tags)] (%lu counts + %lu project + %lu package + %lu/%lu padding = %lu bytes)
+[Metabom (%u Project Tags / %u Package Tags)] (%lu counts + %lu project + %lu package + %lu/%lu padding = %lu bytes)
+    Project: 0x%08x "%s"
+    Project: 0x%08x
+project
+    Package: 0x%08x "%s"
+    Package: 0x%08x
+package
+WARNING! %s 0x%08x "%s" was included %u/%u times for path "%s"
+    WARNING! %s 0x%08x "%s" was included %u/%u times for path "%s"
 -arch
 --arch
 -lang
@@ -54,4 +71,3 @@ help
 -rsrc
 --rsrc
 -rsrcFork
-@(#)PROGRAM:lsbom  PROJECT:BomCmds-42

@@ -78,7 +78,7 @@ check-local: ./$(NAME) ${srcdir}/test.bom
 
 EXTRA_DIST += en.lproj/lsbom.strings expected_results_for_test_bom.txt
 
-en.lproj/lsbom.strings:
+en.lproj/lsbom.strings: @MAINT@ /usr/bin/lsbom
 	if test -x /usr/bin/lsbom; then strings /usr/bin/lsbom | tee $@; fi
 
 MAINTAINERCLEANFILES = configure.scan en.lproj/lsbom.strings lsbom.8
@@ -86,7 +86,7 @@ MAINTAINERCLEANFILES = configure.scan en.lproj/lsbom.strings lsbom.8
 configure.scan:
 	autoscan || touch configure.scan
 
-lsbom.8:
+lsbom.8: @MAINT@ /usr/share/man/man8/lsbom.8
 	if test -e /usr/share/man/man8/lsbom.8; then \
 	  cp -v /usr/share/man/man8/lsbom.8 .; \
 	else \
@@ -95,14 +95,14 @@ lsbom.8:
 
 EXTRA_DIST += lsbom_disasm.s lsbom_disasm_annot.s
 
-lsbom_disasm.s:
+lsbom_disasm.s: @MAINT@ /usr/bin/lsbom
 	if test -x /usr/bin/lsbom; then\
 	  otool -tv /usr/bin/lsbom | tee $@; \
 	else \
 	  touch $@; \
 	fi
 
-lsbom_disasm_annot.s:
+lsbom_disasm_annot.s: @MAINT@ /usr/bin/lsbom
 	if test -x /usr/bin/lsbom; then\
 	  otool -tvV /usr/bin/lsbom | tee $@; \
 	else \

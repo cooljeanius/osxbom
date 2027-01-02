@@ -78,6 +78,10 @@ AC_CHECK_FUNCS([NXGetArchInfoFromName atoi cerr cout close exit \
                 fflush fprintf fwrite getopt getopt_long getopt_long_only \
                 getprogname isprint ntohl ntohs printf puts read \
                 setfill setw strcmp strcpy strlen strtol what])dnl
+AS_IF([test "x$ac_cv_header_getopt_h" != xyes ||
+       test "x$ac_cv_func_getopt_long" != xyes],
+      [AC_MSG_ERROR([getopt_long and getopt.h are required])])
+
 AC_CHECK_DECLS([ntohl, ntohs])dnl
 
 # Output.

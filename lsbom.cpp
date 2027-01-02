@@ -64,9 +64,10 @@
 #include <errno.h>
 #include <limits.h>
 #include <unistd.h> // For getopt() on some platforms
-#ifdef HAVE_GETOPT_H
-# include <getopt.h>
-#endif // HAVE_GETOPT_H
+#ifndef HAVE_GETOPT_LONG
+# error getopt_long is required
+#endif
+#include <getopt.h>
 #include <ctype.h>
 
 /* GCC 2.5 and later versions define a function attribute "noreturn",
@@ -103,6 +104,11 @@ enum list_type_e {
 static int debug = 0;
 static char *data;
 static BOMIndexHeader *indexHeader;
+static const struct option longOptions[] = {
+  {"help", no_argument, NULL, 'h'},
+  {"version", no_argument, NULL, 'v'},
+  {NULL, 0, NULL, 0}
+};
 
 static string boundedCString(const char *text, size_t available) {
   if ((text == NULL) || (available == 0)) {
@@ -151,7 +157,7 @@ void ATTR_NORETURN usage_error(const char *msg) {
 void usage(void) {
   short_usage();
   cout << "\n"
-    "\t-h              print full usage\n"
+    "\t-h, --help      print full usage\n"
     "\t-s              print pathnames only\n"
     "\t-f              list files\n"
     "\t-d              list directories\n"
@@ -165,8 +171,9 @@ void usage(void) {
     "\"i386\", \"hppa\", \"sparc\", etc)\n"
 #endif // 0
 #if !defined(__APPLE__)
-    "\t-v              print version info"
+    "\t-v              print version info\n"
 #endif /* !__APPLE__ */
+    "\t--version       print version info\n"
     "\t-p parameters   print only some of the results.  EACH OPTION CAN "
     "ONLY BE USED ONCE\n"
     "\t\tParameters:\n"
@@ -240,16 +247,14 @@ int main(int argc, char *argv[]) {
 
   ios_base::Init *__ioinit = new ios_base::Init;
 
-  /* FIXME: see comment below: */
-  if ((argv == NULL) || (argv[1] == NULL) || (strncmp(argv[1], "--help", 8UL) == 0)) {
-    delete __ioinit; usage(); return 0;
-  } else if (strncmp(argv[1], "--version", 16UL) == 0) {
-    delete __ioinit; version(); return 0;
+  if (argc == 1) {
+    usage();
+    delete __ioinit;
+    return 0;
   }
 
   while (true) {
-    // FIXME: switch to getopt_long():
-    char c = (char)getopt(argc, argv, "hsfdlbcmxvp:D::");
+    int c = getopt_long(argc, argv, "hsfdlbcmxvp:D::", longOptions, NULL);
     if (c == -1) {
       break;
     } else {
@@ -301,16 +306,7 @@ int main(int argc, char *argv[]) {
         }
         break;
       case ':': case '?':
-        if (optopt) {
-          switch (optopt) {
-            case '-':
-              continue;
-            default:
-              short_usage(); exit(1); break;
-          }
-        }
-		/*FALLTHRU*/
-      case '-': continue;
+        short_usage(); exit(1); break;
       default:;
     }
   }

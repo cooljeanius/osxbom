@@ -48,6 +48,8 @@ EXTRA_DIST = test.bom Portfile TODO Makefile_orig_hardcoded
 EXTRA_DIST += osxbom.xcodeproj/project.pbxproj osxbom.1 lsbom.8
 
 check-local: ./$(NAME) ${srcdir}/test.bom
+	./$(NAME) --help >/dev/null
+	./$(NAME) --version >/dev/null
 	./$(NAME) >/dev/null
 	./$(NAME) ${srcdir}/test.bom > out.txt
 	cat out.txt

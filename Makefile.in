@@ -1196,6 +1196,16 @@ check-local: ./$(NAME) ${srcdir}/test.bom
 	  status=$$?; test $${status} -ne 0 && echo "$${output}" | grep -q "Too many parameters"
 	@output=`./$(NAME) -s -p fffffffffffffff -m ${srcdir}/test.bom`; \
 	  status=$$?; test $${status} -ne 0 && echo "$${output}" | grep -q "Too many parameters"
+	./$(NAME) -D-1 -h >/dev/null
+	./$(NAME) -D1 -D -h >/dev/null
+	@max=`getconf INT_MAX` || exit 1; \
+	for value in invalid 1x "$${max}0" "-$${max}0" 999999999999999999999999999999; do \
+	  output=`./$(NAME) -D$${value} -h`; status=$$?; \
+	  test $${status} -ne 0 && echo "$${output}" | grep -q "Invalid debug level" || exit 1; \
+	done
+	@max=`getconf INT_MAX` || exit 1; \
+	  output=`./$(NAME) -D$${max} -D -h`; status=$$?; \
+	  test $${status} -ne 0 && echo "$${output}" | grep -q "Debug level too large"
 	if test -x "$(YAMLLINT)"; then $(YAMLLINT) .; fi
 .PHONY: check-local
 

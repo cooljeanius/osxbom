@@ -6693,10 +6693,22 @@ then :
   printf '%s\n' "#define HAVE_CTYPE_H 1" >>confdefs.h
 
 fi
+ac_fn_cxx_check_header_compile "$LINENO" "errno.h" "ac_cv_header_errno_h" "$ac_includes_default"
+if test "x$ac_cv_header_errno_h" = xyes
+then :
+  printf '%s\n' "#define HAVE_ERRNO_H 1" >>confdefs.h
+
+fi
 ac_fn_cxx_check_header_compile "$LINENO" "getopt.h" "ac_cv_header_getopt_h" "$ac_includes_default"
 if test "x$ac_cv_header_getopt_h" = xyes
 then :
   printf '%s\n' "#define HAVE_GETOPT_H 1" >>confdefs.h
+
+fi
+ac_fn_cxx_check_header_compile "$LINENO" "limits.h" "ac_cv_header_limits_h" "$ac_includes_default"
+if test "x$ac_cv_header_limits_h" = xyes
+then :
+  printf '%s\n' "#define HAVE_LIMITS_H 1" >>confdefs.h
 
 fi
 ac_fn_cxx_check_header_compile "$LINENO" "mach-o/arch.h" "ac_cv_header_mach_o_arch_h" "$ac_includes_default"
@@ -7373,6 +7385,12 @@ ac_fn_cxx_check_func "$LINENO" "strlen" "ac_cv_func_strlen"
 if test "x$ac_cv_func_strlen" = xyes
 then :
   printf '%s\n' "#define HAVE_STRLEN 1" >>confdefs.h
+
+fi
+ac_fn_cxx_check_func "$LINENO" "strtol" "ac_cv_func_strtol"
+if test "x$ac_cv_func_strtol" = xyes
+then :
+  printf '%s\n' "#define HAVE_STRTOL 1" >>confdefs.h
 
 fi
 ac_fn_cxx_check_func "$LINENO" "what" "ac_cv_func_what"

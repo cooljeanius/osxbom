@@ -41,6 +41,9 @@
    */
 #undef HAVE_DECL_NTOHS
 
+/* Define to 1 if you have the <errno.h> header file. */
+#undef HAVE_ERRNO_H
+
 /* Define to 1 if you have the 'exit' function. */
 #undef HAVE_EXIT
 
@@ -73,6 +76,9 @@
 
 /* Define to 1 if you have the 'isprint' function. */
 #undef HAVE_ISPRINT
+
+/* Define to 1 if you have the <limits.h> header file. */
+#undef HAVE_LIMITS_H
 
 /* Define to 1 if you have the <mach-o/arch.h> header file. */
 #undef HAVE_MACH_O_ARCH_H
@@ -133,6 +139,9 @@
 
 /* Define to 1 if you have the 'strlen' function. */
 #undef HAVE_STRLEN
+
+/* Define to 1 if you have the 'strtol' function. */
+#undef HAVE_STRTOL
 
 /* Define to 1 if you have the <sys/stat.h> header file. */
 #undef HAVE_SYS_STAT_H

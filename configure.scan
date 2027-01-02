@@ -24,6 +24,7 @@ AC_TYPE_UINT8_T
 
 # Checks for library functions.
 AC_FUNC_ERROR_AT_LINE
+AC_CHECK_FUNCS([strtol])
 
 AC_CONFIG_FILES([Makefile])
 AC_OUTPUT

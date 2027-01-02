@@ -30,7 +30,8 @@ AC_SUBST([YAMLLINT])dnl
 
 # Checks for header files.
 AC_HEADER_STDBOOL dnl# also "_CHECK"s it
-AC_CHECK_HEADERS([arpa/inet.h ctype.h getopt.h mach-o/arch.h])dnl
+AC_CHECK_HEADERS([arpa/inet.h ctype.h errno.h getopt.h limits.h \
+                  mach-o/arch.h])dnl
 
 if test "x${ac_cv_header_stddef_h}" = "x"; then
   test -z "${ac_cv_header_stddef_h}" || unset ac_cv_header_stddef_h
@@ -76,7 +77,7 @@ dnl# and NOT by this one (yet, at least):
 AC_CHECK_FUNCS([NXGetArchInfoFromName atoi cerr cout close exit \
                 fflush fprintf fwrite getopt getopt_long getopt_long_only \
                 getprogname isprint ntohl ntohs printf puts read \
-                setfill setw strcmp strcpy strlen what])dnl
+                setfill setw strcmp strcpy strlen strtol what])dnl
 AC_CHECK_DECLS([ntohl, ntohs])dnl
 
 # Output.

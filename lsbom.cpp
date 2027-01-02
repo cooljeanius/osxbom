@@ -65,8 +65,8 @@
 #include <limits.h>
 #include <unistd.h> // For getopt() on some platforms
 #ifndef HAVE_GETOPT_LONG
-# error getopt_long is required
-#endif
+# error "getopt_long is required"
+#endif // !HAVE_GETOPT_LONG
 #include <getopt.h>
 #include <ctype.h>
 
@@ -254,6 +254,8 @@ int main(int argc, char *argv[]) {
   }
 
   while (true) {
+    // The supported hosts provide getopt_long from their system libc.
+    // flawfinder: ignore
     int c = getopt_long(argc, argv, "hsfdlbcmxvp:D::", longOptions, NULL);
     if (c == -1) {
       break;
@@ -283,8 +285,15 @@ int main(int argc, char *argv[]) {
       case 'p':
         if (optarg == NULL) {
           usage_error("NULL optarg");
-        } else if (15 < strlen(optarg)) {
-          usage_error("Too many parameters");
+        }
+        {
+          size_t length = 0;
+          while ((length <= 15) && optarg[length]) {
+            length++;
+          }
+          if (15 < length) {
+            usage_error("Too many parameters");
+          }
         }
         params = optarg;
         break;

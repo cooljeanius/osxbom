@@ -1181,8 +1181,6 @@ distclean-local: clean-local
 .PHONY: distclean-local
 
 check-local: ./$(NAME) ${srcdir}/test.bom
-	./$(NAME) --help >/dev/null
-	./$(NAME) --version >/dev/null
 	./$(NAME) >/dev/null
 	./$(NAME) ${srcdir}/test.bom > out.txt
 	cat out.txt

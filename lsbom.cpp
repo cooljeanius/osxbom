@@ -61,6 +61,8 @@
 #include <arpa/inet.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <errno.h>
+#include <limits.h>
 #include <unistd.h> // For getopt() on some platforms
 #ifdef HAVE_GETOPT_H
 # include <getopt.h>
@@ -283,8 +285,18 @@ int main(int argc, char *argv[]) {
         break;
       case 'D':
         if (optarg) {
-          debug = atoi(optarg);
+          char *end;
+          errno = 0;
+          long value = strtol(optarg, &end, 10);
+          if (end == optarg || *end != '\0' || errno == ERANGE ||
+              value < INT_MIN || value > INT_MAX) {
+            usage_error("Invalid debug level");
+          }
+          debug = (int)value;
         } else {
+          if (debug == INT_MAX) {
+            usage_error("Debug level too large");
+          }
           debug++;
         }
         break;
